@@ -27,8 +27,7 @@ def download_file(url: str, dest: Path) -> Path:
     with requests.get(url, headers=HEADERS, stream=True, timeout=120) as response:
         response.raise_for_status()
         with open(dest, "wb") as f:
-            for chunk in response.iter_content(chunk_size=8192):
-                f.write(chunk)
+            f.writelines(response.iter_content(chunk_size=8192))
     return dest
 
 
