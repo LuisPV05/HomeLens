@@ -47,3 +47,25 @@ def test_clean_ine_quita_espacios_finales():
     out = clean_ine(df)
     assert out["serie"].iloc[0] == "Nacional. General. Índice."
     assert out["fecha"].iloc[0] == pd.Timestamp("2020-01-01")
+
+
+def _fila_navarra(valor):
+    return {
+        "fecha": pd.Timestamp("2020-01-01"),
+        "regimen": "Libre",
+        "provincia": "Total CCAA",
+        "comunidad_autonoma": "Comunidad Foral de Navarra",
+        "valor_eur_m2": valor,
+    }
+
+
+def test_clean_mivau_elimina_duplicados_exactos():
+    out = clean_mivau(pd.DataFrame([_fila_navarra(1000.0), _fila_navarra(1000.0)]))
+    assert len(out) == 1
+
+
+def test_clean_mivau_rechaza_misma_clave_con_valores_distintos():
+    import pytest
+
+    with pytest.raises(ValueError):
+        clean_mivau(pd.DataFrame([_fila_navarra(1000.0), _fila_navarra(2000.0)]))
