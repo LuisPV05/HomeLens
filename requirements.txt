@@ -21,3 +21,5 @@ jupyter
 pytest
 ruff
 requests
+openpyxl
+xlrd
