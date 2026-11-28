@@ -40,7 +40,10 @@ def clean_mivau(df: pd.DataFrame) -> pd.DataFrame:
     out["nivel"] = asignar_nivel(out)
     out["provincia"] = out["provincia"].map(normalizar_nombre)
     out["comunidad_autonoma"] = out["comunidad_autonoma"].map(normalizar_nombre)
+    out = out.drop_duplicates()
     orden = ["fecha", "regimen", "nivel", "comunidad_autonoma", "provincia"]
+    if out.duplicated(orden).any():
+        raise ValueError("Hay filas con la misma clave y valores distintos")
     return out.sort_values(orden).reset_index(drop=True)
 
 
